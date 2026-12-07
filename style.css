@@ -5,21 +5,39 @@ body {
     color: #333333;
     margin: 0;
     padding: 0;
+    line-height: 1.5;
 }
 
-header {
+.site-header {
     background-color: #1e3a5f;
     color: #ffffff;
-    text-align: center;
-    padding: 30px 20px;
+    padding: 25px 20px;
+}
+
+.brand {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.brand img {
+    display: block;
+    flex-shrink: 0;
 }
 
 h1 {
-    margin: 0 0 10px;
+    margin: 0 0 5px;
+}
+
+.site-header p {
+    margin: 0;
 }
 
 main {
-    max-width: 700px;
+    max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
     box-sizing: border-box;
@@ -35,11 +53,20 @@ h2 {
     padding: 25px;
     border-radius: 10px;
     margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Direct-child selector */
+#add-expense > form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    align-items: end;
 }
 
 /* Class selector */
 .input-group {
-    margin-bottom: 15px;
+    margin-bottom: 5px;
 }
 
 label {
@@ -58,6 +85,19 @@ select {
     font: inherit;
 }
 
+/* Negation pseudo-class: styles text/number inputs, excluding submit inputs */
+input:not([type="submit"]) {
+    background-color: #ffffff;
+}
+
+/* Focus pseudo-class */
+input:focus,
+select:focus {
+    outline: 2px solid #5b9bd5;
+    border-color: #1e3a5f;
+}
+
+/* Button styling */
 button {
     background-color: #1e3a5f;
     color: #ffffff;
@@ -66,24 +106,128 @@ button {
     border-radius: 5px;
     font: inherit;
     cursor: pointer;
+    min-height: 42px;
+}
+
+button:hover {
+    background-color: #294f7d;
 }
 
 /* ID selector */
 #your-expenses {
-    background-color: #e8f0fe;
+    background-color: #ffffff;
     padding: 25px;
     border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* Class selector */
-.placeholder {
-    color: #777777;
-    text-align: center;
-    padding: 20px;
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+/* Descendant selector */
+.expenses-section th,
+.expenses-section td {
+    border: 1px solid #d5dce5;
+    padding: 12px;
+    text-align: left;
+}
+
+/* Header row styling */
+.expenses-section thead {
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+/* Position-based pseudo-class: alternate table row backgrounds */
+.expenses-section tbody tr:nth-child(even) {
+    background-color: #f0f4f8;
+}
+
+/* Hover pseudo-class for table rows */
+.expenses-section tbody tr:hover {
+    background-color: #dce9f7;
+}
+
+/* First-row pseudo-class */
+.expenses-section tbody tr:first-child {
+    font-weight: 600;
+}
+
+.help-section,
+.video-section {
+    background-color: #e8f0fe;
+    padding: 22px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p {
+    margin-bottom: 0;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
 footer {
     text-align: center;
     padding: 15px;
     color: #777777;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+    .brand {
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .brand img {
+        width: 44px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    #add-expense,
+    #your-expenses,
+    .help-section,
+    .video-section {
+        padding: 18px;
+    }
+
+    .expenses-section th,
+    .expenses-section td {
+        padding: 9px;
+        font-size: 14px;
+    }
 }
