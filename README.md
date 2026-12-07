@@ -1,52 +1,42 @@
-# Personal Budget & Expense Tracker
+# SpendWise Dashboard Shell
 
-A beginner-friendly personal budget and expense tracker built with HTML and CSS. The project is developed week by week as part of a learning assignment.
+This is Week 4 of my budget tracker. I rebuilt the page as a dashboard with a sidebar, a header, and six category cards. Nothing here saves data yet. It is only the layout, filled with sample numbers in Kenyan shillings (KSh) because that is the money I actually use.
 
-## Week 3: Visual identity and CSS design
+## What I built
 
-For Week 3, I improved the visual appearance of the existing Budget Tracker without adding new HTML structure or functionality. I used a consistent navy, teal, and light-neutral color palette to give the application a clean and professional look.
+- **Sidebar:** the SpendWise logo, four navigation links, and a small box showing how much of the December budget is used.
+- **Header:** the page title and month on the left, a month label and my initials on the right.
+- **Six category cards:** Food, Transport, Rent, Entertainment, Savings and Utilities. Each card shows an icon, a status label, the amount spent, a progress bar, and what is left.
+- **Recent expenses table and Add expense form:** I kept these from earlier weeks and moved them below the cards. The button is still a placeholder.
 
-### Design choices
+I removed the embedded budgeting video so the dashboard stays clean. It is still in the Git history.
 
-- **Color palette:** Deep navy is used for the main identity and table header. Teal highlights the Add Expense card and primary button. Light grey-blue tones provide a calm page background and subtle alternating table rows.
-- **Typography:** Google Fonts are loaded from the stylesheet. Manrope is used for headings and table headings, while DM Sans is used for body text, labels, form controls, and buttons.
-- **Cards and spacing:** The page heading has a contrasting header background. The Add Expense form and Your Expenses table have white card backgrounds, rounded corners, borders, and soft shadows. Supporting sections use the same card language.
-- **Form styling:** Inputs and the category dropdown have consistent heights, padding, borders, rounded corners, and a visible keyboard-focus state. The button uses the teal accent color and a hover effect.
-- **Table styling:** The table has a dark header, clear cell padding, borders, alternating row backgrounds, rounded outer corners, and a row hover effect.
-- **Responsive design:** The form changes to a single-column layout on smaller screens, and the table can scroll horizontally when needed.
+## How each part works
 
-## Project files
+- **CSS Grid** controls the whole page. `body` has two columns (sidebar and content) and named areas: `sidebar`, `topbar`, `main`, `footer`. The cards also sit in a grid that fits as many columns as the space allows.
+- **Flexbox** arranges things inside the pieces: the sidebar items, the header, and the inside of every card (icon and label in one row, amount, bar, then the footer text).
+- **No absolute positioning** is used for layout. The sidebar uses `position: sticky` so it stays in view while the page scrolls.
+- **CSS variables** are defined on `:root`: brand, accent, surface, background, primary text and secondary text, plus a few more for borders, bars and shadows. The rest of the stylesheet only uses these variables for colour.
+- **Responsive design:** below 768px the grid becomes one column. The sidebar moves to the top with its links in a row, and the cards, table and form stack.
+- **Card micro-interactions:** on hover and keyboard focus a card lifts up 4px and its shadow grows. It takes 200ms and only uses `transform` and `box-shadow`. Cards have `tabindex="0"` so you can reach them with Tab. If someone has reduced motion turned on, the lift is switched off.
+- **Dark theme (stretch goal):** inside `@media (prefers-color-scheme: dark)` I only override the `:root` variables. No other rules change.
 
-- **`index.html`** — Contains the existing page structure and content:
-  - Page header with logo, title, and description.
-  - Add Expense form with name, amount, and category fields.
-  - Your Expenses table with five sample expense records.
-  - Collapsible usage instructions.
-  - Embedded budgeting video and footer.
-- **`style.css`** — Controls the visual design:
-  - CSS variables for the shared color palette.
-  - Google Fonts import and typography hierarchy.
-  - Header, card, form, button, table, and footer styling.
-  - Spacing, padding, borders, border-radius, and shadows.
-  - Hover and focus states.
-  - Responsive layout for smaller screens.
-- **`README.md`** — Explains the project, design decisions, files, and current limitations.
+## Files
 
-## How to view the project
+- `index.html`: the structure (sidebar, header, cards, table, form, footer).
+- `style.css`: variables, dark theme, Grid layout, Flexbox components, card animation, and the responsive rules.
+- `README.md`: this file.
 
-1. Clone or download this repository.
-2. Open `index.html` in a web browser.
-3. Keep `style.css` in the same folder so the stylesheet loads correctly.
-4. An internet connection is required for Google Fonts and the embedded YouTube video.
+## How to view it
+
+1. Clone or download the repository.
+2. Open `index.html` in a browser. Keep `style.css` in the same folder.
+3. Google Fonts need an internet connection.
+
+## How to test responsiveness
+
+Open DevTools (F12), turn on the Device Toolbar (Ctrl+Shift+M), and check these widths: 1280px (sidebar plus 3 card columns), 768px (sidebar plus 2 card columns), 767px (single column) and 375px (phone). To see the dark theme, switch your system to dark mode or use DevTools Rendering and set `prefers-color-scheme: dark`.
 
 ## Current limitations
 
-This is still a static HTML and CSS project. The expense rows are sample data, and the Add Expense button does not add or save records yet. JavaScript and data storage have not been added as part of this week's visual design task.
-
-## Earlier skills practised
-
-- Semantic HTML page sections and headings.
-- Form labels, text and number inputs, and a select dropdown.
-- HTML table structure and sample records.
-- Images, embedded video, and collapsible content.
-- CSS element, class, ID, descendant, direct-child, and pseudo-class selectors.
+This is still static HTML and CSS. The amounts are sample data and the Add expense button does nothing yet. JavaScript comes later.

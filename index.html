@@ -3,143 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A simple personal budget and expense tracker.">
-    <title>My Budget Tracker</title>
+    <meta name="description" content="SpendWise dashboard shell: a responsive budget layout built with CSS Grid and Flexbox.">
+    <title>SpendWise Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="brand">
-            <img
-                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M14 42h8V28h-8zm14 0h8V18h-8zm14 0h8V10h-8z' fill='%231e3a5f'/%3E%3C/svg%3E"
-                alt="Budget Tracker logo showing three rising bars"
-                width="56"
-            >
-            <div>
-                <h1>My Budget Tracker</h1>
-                <p>Track your income and expenses in one place.</p>
-            </div>
+    <aside class="sidebar">
+        <a class="brand" href="#overview">
+            <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="SpendWise logo"><rect width="64" height="64" rx="14"/><path d="M14 42h8V28h-8zm14 0h8V18h-8zm14 0h8V10h-8z"/></svg>
+            <span class="brand-name">SpendWise</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <ul class="nav-list">
+                <li><a class="nav-link" href="#overview" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Overview</a></li>
+                <li><a class="nav-link" href="#categories"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Categories</a></li>
+                <li><a class="nav-link" href="#expenses"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Expenses</a></li>
+                <li><a class="nav-link" href="#add-expense"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add expense</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-note">
+            <p>December budget</p>
+            <p><strong>KSh 11,020</strong> of KSh 13,500 spent</p>
+            <div class="meter" role="progressbar" aria-label="December budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" style="--used: 82%"><span></span></div>
+        </div>
+    </aside>
+
+    <header class="topbar" id="overview">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Your spending for December 2026</p>
+        </div>
+        <div class="topbar-actions">
+            <span class="chip">Dec 2026</span>
+            <span class="avatar" role="img" aria-label="Signed in as Makuei">MG</span>
         </div>
     </header>
 
     <main>
-        <section id="add-expense" class="expense-section">
-            <h2>Add Expense</h2>
-
-            <form id="expense-form">
-                <div class="input-group">
-                    <label for="expense-name">Expense Name</label>
-                    <input
-                        type="text"
-                        id="expense-name"
-                        name="expense-name"
-                        placeholder="e.g. Groceries"
-                    >
-                </div>
-
-                <div class="input-group">
-                    <label for="expense-amount">Amount (KSh)</label>
-                    <input
-                        type="number"
-                        id="expense-amount"
-                        name="expense-amount"
-                        placeholder="Enter amount"
-                        min="0"
-                        step="0.01"
-                    >
-                </div>
-
-                <div class="input-group">
-                    <label for="expense-category">Category</label>
-                    <select id="expense-category" name="expense-category">
-                        <option value="">Select a category</option>
-                        <option value="food">Food</option>
-                        <option value="transport">Transport</option>
-                        <option value="rent">Rent</option>
-                        <option value="entertainment">Entertainment</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-
-                <button type="button" id="add-expense-button">Add Expense</button>
-            </form>
-        </section>
-
-        <section id="your-expenses" class="expenses-section">
-            <h2>Your Expenses</h2>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Name</th>
-                            <th scope="col">Amount</th>
-                            <th scope="col">Category</th>
-                            <th scope="col">Date</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Groceries</td>
-                            <td>KSh 1,500.00</td>
-                            <td>Food</td>
-                            <td>2026-12-01</td>
-                        </tr>
-                        <tr>
-                            <td>Bus fare</td>
-                            <td>KSh 300.00</td>
-                            <td>Transport</td>
-                            <td>2026-12-02</td>
-                        </tr>
-                        <tr>
-                            <td>Room rent</td>
-                            <td>KSh 4,000.00</td>
-                            <td>Rent</td>
-                            <td>2026-12-03</td>
-                        </tr>
-                        <tr>
-                            <td>Football match</td>
-                            <td>KSh 500.00</td>
-                            <td>Entertainment</td>
-                            <td>2026-12-04</td>
-                        </tr>
-                        <tr>
-                            <td>Phone airtime</td>
-                            <td>KSh 200.00</td>
-                            <td>Other</td>
-                            <td>2026-12-05</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <section id="categories" aria-labelledby="categories-title">
+            <div class="section-head">
+                <h2 id="categories-title">Spending by category</h2>
+                <p>KSh 11,020 spent of KSh 13,500 budgeted</p>
+            </div>
+            <div class="cards">
+                <article class="card" tabindex="0" aria-labelledby="t-food">
+                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M17 3c-2 2-3 4-3 7h3v11"/></svg></span><span class="chip">76% used</span></div>
+                    <h3 class="card-title" id="t-food">Food</h3>
+                    <p class="card-amount">KSh 3,800</p>
+                    <div class="meter" role="progressbar" aria-label="Food budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76" style="--used: 76%"><span></span></div>
+                    <div class="card-foot"><span>of KSh 5,000</span><span>KSh 1,200 left</span></div>
+                </article>
+                <article class="card" tabindex="0" aria-labelledby="t-transport">
+                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/></svg></span><span class="chip">60% used</span></div>
+                    <h3 class="card-title" id="t-transport">Transport</h3>
+                    <p class="card-amount">KSh 1,200</p>
+                    <div class="meter" role="progressbar" aria-label="Transport budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--used: 60%"><span></span></div>
+                    <div class="card-foot"><span>of KSh 2,000</span><span>KSh 800 left</span></div>
+                </article>
+                <article class="card" tabindex="0" aria-labelledby="t-rent">
+                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span class="chip">Paid in full</span></div>
+                    <h3 class="card-title" id="t-rent">Rent</h3>
+                    <p class="card-amount">KSh 4,000</p>
+                    <div class="meter" role="progressbar" aria-label="Rent budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--used: 100%"><span></span></div>
+                    <div class="card-foot"><span>of KSh 4,000</span><span>Due 3 Dec</span></div>
+                </article>
+                <article class="card" tabindex="0" aria-labelledby="t-fun">
+                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><span class="chip">73% used</span></div>
+                    <h3 class="card-title" id="t-fun">Entertainment</h3>
+                    <p class="card-amount">KSh 1,100</p>
+                    <div class="meter" role="progressbar" aria-label="Entertainment budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="73" style="--used: 73%"><span></span></div>
+                    <div class="card-foot"><span>of KSh 1,500</span><span>KSh 400 left</span></div>
+                </article>
+                <article class="card" tabindex="0" aria-labelledby="t-savings">
+                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg></span><span class="chip">50% of goal</span></div>
+                    <h3 class="card-title" id="t-savings">Savings</h3>
+                    <p class="card-amount">KSh 2,500</p>
+                    <div class="meter" role="progressbar" aria-label="Savings goal reached" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--used: 50%"><span></span></div>
+                    <div class="card-foot"><span>of KSh 5,000 goal</span><span>KSh 2,500 to go</span></div>
+                </article>
+                <article class="card card-warn" tabindex="0" aria-labelledby="t-utilities">
+                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="chip">92% used</span></div>
+                    <h3 class="card-title" id="t-utilities">Utilities</h3>
+                    <p class="card-amount">KSh 920</p>
+                    <div class="meter" role="progressbar" aria-label="Utilities budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" style="--used: 92%"><span></span></div>
+                    <div class="card-foot"><span>of KSh 1,000</span><span>KSh 80 left</span></div>
+                </article>
             </div>
         </section>
 
-        <section class="help-section">
-            <details>
-                <summary>How to use this tracker</summary>
-                <p>Enter an expense name, amount, and category in the form above. The Add Expense button is a visual placeholder in this version. The table currently contains sample data to demonstrate how expenses will be displayed.</p>
-            </details>
-        </section>
+        <div class="lower">
+            <section class="panel" id="expenses" aria-labelledby="expenses-title">
+                <h2 id="expenses-title">Recent expenses</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th scope="col">Name</th><th scope="col">Amount</th><th scope="col">Category</th><th scope="col">Date</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Groceries</td><td>KSh 1,500.00</td><td>Food</td><td>2026-12-01</td></tr>
+                            <tr><td>Bus fare</td><td>KSh 300.00</td><td>Transport</td><td>2026-12-02</td></tr>
+                            <tr><td>Room rent</td><td>KSh 4,000.00</td><td>Rent</td><td>2026-12-03</td></tr>
+                            <tr><td>Football match</td><td>KSh 500.00</td><td>Entertainment</td><td>2026-12-04</td></tr>
+                            <tr><td>Phone airtime</td><td>KSh 200.00</td><td>Other</td><td>2026-12-05</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-        <section class="video-section">
-            <h2>Learn the Basics of Budgeting</h2>
-            <p>Watch this beginner-friendly video for practical budgeting tips.</p>
-            <div class="video-wrapper">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/vUMV-XUdpuM"
-                    title="Budgeting Basics: How to Create a Budget and Stick to It by NerdWallet"
-                    width="560"
-                    height="315"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                ></iframe>
-            </div>
-        </section>
+            <section class="panel" id="add-expense" aria-labelledby="add-title">
+                <h2 id="add-title">Add expense</h2>
+                <form id="expense-form">
+                    <div class="input-group">
+                        <label for="expense-name">Expense name</label>
+                        <input type="text" id="expense-name" name="expense-name" placeholder="e.g. Groceries">
+                    </div>
+                    <div class="input-group">
+                        <label for="expense-amount">Amount (KSh)</label>
+                        <input type="number" id="expense-amount" name="expense-amount" placeholder="Enter amount" min="0" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label for="expense-category">Category</label>
+                        <select id="expense-category" name="expense-category">
+                            <option value="">Select a category</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="rent">Rent</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="savings">Savings</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button type="button" id="add-expense-button">Add expense</button>
+                </form>
+                <details>
+                    <summary>How to use this tracker</summary>
+                    <p>This is a layout preview. The Add expense button does nothing yet, and every number on the page is sample data.</p>
+                </details>
+            </section>
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 My Budget Tracker</p>
+        <p>&copy; 2026 SpendWise</p>
     </footer>
 </body>
 </html>
