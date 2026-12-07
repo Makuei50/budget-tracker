@@ -1,42 +1,70 @@
-# SpendWise Dashboard Shell
+# SpendWise
 
-This is Week 4 of my budget tracker. I rebuilt the page as a dashboard with a sidebar, a header, and six category cards. Nothing here saves data yet. It is only the layout, filled with sample numbers in Kenyan shillings (KSh) because that is the money I actually use.
+SpendWise is my personal budget tracker, built week by week. It started as a plain HTML page and is now a dashboard with a bit of real logic. In Week 6 it learned to work with numbers: it asks how much you plan to spend and how much you have spent, then works out what is left.
 
-## What I built
+## What SpendWise does now
 
-- **Sidebar:** the SpendWise logo, four navigation links, and a small box showing how much of the December budget is used.
-- **Header:** the page title and month on the left, a month label and my initials on the right.
-- **Six category cards:** Food, Transport, Rent, Entertainment, Savings and Utilities. Each card shows an icon, a status label, the amount spent, a progress bar, and what is left.
-- **Recent expenses table and Add expense form:** I kept these from earlier weeks and moved them below the cards. The button is still a placeholder.
+1. When the page loads, it asks you questions using `prompt()`: your name, your monthly budget, and what you spent on Food, Transport, Rent, Entertainment and Utilities (all in KSh).
+2. It adds up your spending and works out your remaining balance and the percentage of your budget you used.
+3. It prints a clearly labelled report in the browser console (F12, then the Console tab). To run it again, refresh the page.
 
-I removed the embedded budgeting video so the dashboard stays clean. It is still in the Git history.
+Example of the console report:
 
-## How each part works
+```
+===== SpendWise Budget Report =====
+Monthly budget: KSh 13500.00
+Total spent: KSh 11020.00
+Remaining balance: KSh 2480.00
+Budget used: 81.6%
+Status: On track
+```
 
-- **CSS Grid** controls the whole page. `body` has two columns (sidebar and content) and named areas: `sidebar`, `topbar`, `main`, `footer`. The cards also sit in a grid that fits as many columns as the space allows.
-- **Flexbox** arranges things inside the pieces: the sidebar items, the header, and the inside of every card (icon and label in one row, amount, bar, then the footer text).
-- **No absolute positioning** is used for layout. The sidebar uses `position: sticky` so it stays in view while the page scrolls.
-- **CSS variables** are defined on `:root`: brand, accent, surface, background, primary text and secondary text, plus a few more for borders, bars and shadows. The rest of the stylesheet only uses these variables for colour.
-- **Responsive design:** below 768px the grid becomes one column. The sidebar moves to the top with its links in a row, and the cards, table and form stack.
-- **Card micro-interactions:** on hover and keyboard focus a card lifts up 4px and its shadow grows. It takes 200ms and only uses `transform` and `box-shadow`. Cards have `tabindex="0"` so you can reach them with Tab. If someone has reduced motion turned on, the lift is switched off.
-- **Dark theme (stretch goal):** inside `@media (prefers-color-scheme: dark)` I only override the `:root` variables. No other rules change.
+## JavaScript concepts I used
+
+- **Variables and data types:** `const` for values that never change (the currency), `let` for values that change (budget and spending numbers), strings for the name and messages, numbers for money.
+- **User input:** `prompt()`, `parseFloat()` and `isNaN()`.
+- **Conditions and loops:** `if` statements for status messages and a `while` loop that keeps asking until the input is valid.
+- **Functions:** small functions that each do one job.
+- **Template literals and `console.log()`** for the report.
+- **An event listener** (`load`) so the program starts after the page has loaded.
+
+## How variables are used
+
+At the top of `script.js` I keep the application data: `monthlyBudget`, one variable per spending category (`foodSpent`, `transportSpent`, `rentSpent`, `entertainmentSpent`, `utilitiesSpent`) and `userName`. Values from the user are stored in these variables, then passed into the functions. Results such as `totalSpent` and `remaining` are `const` because they are calculated once per run.
+
+## How user input is collected
+
+`askForText()` asks for the name and uses a default if the user leaves it empty or cancels. `askForAmount()` asks for a number and checks it. If the answer is not a number, or is negative, it shows an alert and asks again. If the user cancels, the amount is treated as 0. This stops bad input like letters from breaking the calculations.
+
+## How calculations are performed
+
+- `calculateTotalSpent()` adds the five categories.
+- `calculateRemaining()` subtracts total spending from the budget. A negative result means I overspent.
+- `calculatePercentUsed()` divides spending by budget and multiplies by 100. It returns 0 if the budget is 0, so the program never divides by zero.
+- `getBudgetStatus()` returns "Over budget", "Careful: you are almost at your limit" (90% or more), or "On track".
+
+## How functions organize the code
+
+Each function has one job: input (`askForText`, `askForAmount`), calculations, formatting (`formatMoney`) and output (`showReport`). `runSpendWise()` is the main function that calls them in order. This made the code easier to read and test, and I can reuse the same functions later when expenses come from the form.
 
 ## Files
 
-- `index.html`: the structure (sidebar, header, cards, table, form, footer).
-- `style.css`: variables, dark theme, Grid layout, Flexbox components, card animation, and the responsive rules.
+- `index.html`: the dashboard structure. It loads `script.js` with `defer`.
+- `style.css`: the layout and theme (CSS Grid, Flexbox, variables, dark mode).
+- `script.js`: the budget logic described above.
 - `README.md`: this file.
 
-## How to view it
+## How to run it
 
-1. Clone or download the repository.
-2. Open `index.html` in a browser. Keep `style.css` in the same folder.
-3. Google Fonts need an internet connection.
+1. Clone or download the repository and keep all files in one folder.
+2. Open `index.html` in a browser. Answer the prompts.
+3. Press F12 and open the Console tab to see the report.
 
-## How to test responsiveness
+## Earlier weeks
 
-Open DevTools (F12), turn on the Device Toolbar (Ctrl+Shift+M), and check these widths: 1280px (sidebar plus 3 card columns), 768px (sidebar plus 2 card columns), 767px (single column) and 375px (phone). To see the dark theme, switch your system to dark mode or use DevTools Rendering and set `prefers-color-scheme: dark`.
+- **Weeks 1 to 3:** HTML structure, CSS selectors, forms, a table and the navy and teal visual style.
+- **Week 4:** the dashboard shell with a sidebar, header and six category cards, using CSS Grid, Flexbox, CSS variables, responsive design, card hover and focus animation, and a dark theme.
 
 ## Current limitations
 
-This is still static HTML and CSS. The amounts are sample data and the Add expense button does nothing yet. JavaScript comes later.
+The dashboard cards and the table still show sample data, and the Add Expense button does nothing yet. The JavaScript report only appears in the console and is not connected to the page. Connecting them is the next step.
