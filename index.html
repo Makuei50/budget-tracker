@@ -9,44 +9,132 @@
 </head>
 <body>
     <header class="site-header">
-        <h1>My Budget Tracker</h1>
-        <p>Track your income and expenses in one place.</p>
+        <div class="brand">
+            <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Cpath d='M14 42h8V28h-8zm14 0h8V18h-8zm14 0h8V10h-8z' fill='%231e3a5f'/%3E%3C/svg%3E"
+                alt="Budget Tracker logo showing three rising bars"
+                width="56"
+            >
+            <div>
+                <h1>My Budget Tracker</h1>
+                <p>Track your income and expenses in one place.</p>
+            </div>
+        </div>
     </header>
 
     <main>
         <section id="add-expense" class="expense-section">
             <h2>Add Expense</h2>
 
-            <div class="input-group">
-                <label for="expense-name">Expense Name</label>
-                <input type="text" id="expense-name" name="expense-name"
-                       placeholder="e.g. Groceries">
-            </div>
+            <form id="expense-form">
+                <div class="input-group">
+                    <label for="expense-name">Expense Name</label>
+                    <input
+                        type="text"
+                        id="expense-name"
+                        name="expense-name"
+                        placeholder="e.g. Groceries"
+                    >
+                </div>
 
-            <div class="input-group">
-                <label for="expense-amount">Amount</label>
-                <input type="number" id="expense-amount" name="expense-amount"
-                       placeholder="Enter amount" min="0" step="0.01">
-            </div>
+                <div class="input-group">
+                    <label for="expense-amount">Amount (KSh)</label>
+                    <input
+                        type="number"
+                        id="expense-amount"
+                        name="expense-amount"
+                        placeholder="Enter amount"
+                        min="0"
+                        step="0.01"
+                    >
+                </div>
 
-            <div class="input-group">
-                <label for="expense-category">Category</label>
-                <select id="expense-category" name="expense-category">
-                    <option value="">Select a category</option>
-                    <option value="food">Food</option>
-                    <option value="transport">Transport</option>
-                    <option value="education">Education</option>
-                    <option value="bills">Bills</option>
-                    <option value="other">Other</option>
-                </select>
-            </div>
+                <div class="input-group">
+                    <label for="expense-category">Category</label>
+                    <select id="expense-category" name="expense-category">
+                        <option value="">Select a category</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                        <option value="rent">Rent</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
 
-            <button type="button">Add Expense</button>
+                <button type="button" id="add-expense-button">Add Expense</button>
+            </form>
         </section>
 
-        <section id="your-expenses" class="expenses-list">
+        <section id="your-expenses" class="expenses-section">
             <h2>Your Expenses</h2>
-            <p class="placeholder">No expenses yet. Your expenses will appear here.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Groceries</td>
+                            <td>KSh 1,500.00</td>
+                            <td>Food</td>
+                            <td>2026-12-01</td>
+                        </tr>
+                        <tr>
+                            <td>Bus fare</td>
+                            <td>KSh 300.00</td>
+                            <td>Transport</td>
+                            <td>2026-12-02</td>
+                        </tr>
+                        <tr>
+                            <td>Room rent</td>
+                            <td>KSh 4,000.00</td>
+                            <td>Rent</td>
+                            <td>2026-12-03</td>
+                        </tr>
+                        <tr>
+                            <td>Football match</td>
+                            <td>KSh 500.00</td>
+                            <td>Entertainment</td>
+                            <td>2026-12-04</td>
+                        </tr>
+                        <tr>
+                            <td>Phone airtime</td>
+                            <td>KSh 200.00</td>
+                            <td>Other</td>
+                            <td>2026-12-05</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="help-section">
+            <details>
+                <summary>How to use this tracker</summary>
+                <p>Enter an expense name, amount, and category in the form above. The Add Expense button is a visual placeholder in this version. The table currently contains sample data to demonstrate how expenses will be displayed.</p>
+            </details>
+        </section>
+
+        <section class="video-section">
+            <h2>Learn the Basics of Budgeting</h2>
+            <p>Watch this beginner-friendly video for practical budgeting tips.</p>
+            <div class="video-wrapper">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/vUMV-XUdpuM"
+                    title="Budgeting Basics: How to Create a Budget and Stick to It by NerdWallet"
+                    width="560"
+                    height="315"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                ></iframe>
+            </div>
         </section>
     </main>
 
