@@ -27,8 +27,8 @@
         </nav>
         <div class="sidebar-note">
             <p>December budget</p>
-            <p><strong>KSh 11,020</strong> of KSh 13,500 spent</p>
-            <div class="meter" role="progressbar" aria-label="December budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82" style="--used: 82%"><span></span></div>
+            <p><strong id="sidebar-spent"></strong> of <span id="sidebar-budget"></span> spent</p>
+            <div class="meter" id="sidebar-meter" role="progressbar" aria-label="December budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         </div>
     </aside>
 
@@ -44,79 +44,38 @@
     </header>
 
     <main>
+        <p class="banner" id="budget-message" role="status"></p>
+
         <section id="categories" aria-labelledby="categories-title">
             <div class="section-head">
                 <h2 id="categories-title">Spending by category</h2>
-                <p>KSh 11,020 spent of KSh 13,500 budgeted</p>
+                <p id="summary-text"></p>
             </div>
-            <div class="cards">
-                <article class="card" tabindex="0" aria-labelledby="t-food">
-                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M17 3c-2 2-3 4-3 7h3v11"/></svg></span><span class="chip">76% used</span></div>
-                    <h3 class="card-title" id="t-food">Food</h3>
-                    <p class="card-amount">KSh 3,800</p>
-                    <div class="meter" role="progressbar" aria-label="Food budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76" style="--used: 76%"><span></span></div>
-                    <div class="card-foot"><span>of KSh 5,000</span><span>KSh 1,200 left</span></div>
-                </article>
-                <article class="card" tabindex="0" aria-labelledby="t-transport">
-                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/></svg></span><span class="chip">60% used</span></div>
-                    <h3 class="card-title" id="t-transport">Transport</h3>
-                    <p class="card-amount">KSh 1,200</p>
-                    <div class="meter" role="progressbar" aria-label="Transport budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--used: 60%"><span></span></div>
-                    <div class="card-foot"><span>of KSh 2,000</span><span>KSh 800 left</span></div>
-                </article>
-                <article class="card" tabindex="0" aria-labelledby="t-rent">
-                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span class="chip">Paid in full</span></div>
-                    <h3 class="card-title" id="t-rent">Rent</h3>
-                    <p class="card-amount">KSh 4,000</p>
-                    <div class="meter" role="progressbar" aria-label="Rent budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" style="--used: 100%"><span></span></div>
-                    <div class="card-foot"><span>of KSh 4,000</span><span>Due 3 Dec</span></div>
-                </article>
-                <article class="card" tabindex="0" aria-labelledby="t-fun">
-                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><span class="chip">73% used</span></div>
-                    <h3 class="card-title" id="t-fun">Entertainment</h3>
-                    <p class="card-amount">KSh 1,100</p>
-                    <div class="meter" role="progressbar" aria-label="Entertainment budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="73" style="--used: 73%"><span></span></div>
-                    <div class="card-foot"><span>of KSh 1,500</span><span>KSh 400 left</span></div>
-                </article>
-                <article class="card" tabindex="0" aria-labelledby="t-savings">
-                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.5 2.5 1.5-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg></span><span class="chip">50% of goal</span></div>
-                    <h3 class="card-title" id="t-savings">Savings</h3>
-                    <p class="card-amount">KSh 2,500</p>
-                    <div class="meter" role="progressbar" aria-label="Savings goal reached" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--used: 50%"><span></span></div>
-                    <div class="card-foot"><span>of KSh 5,000 goal</span><span>KSh 2,500 to go</span></div>
-                </article>
-                <article class="card card-warn" tabindex="0" aria-labelledby="t-utilities">
-                    <div class="card-head"><span class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="chip">92% used</span></div>
-                    <h3 class="card-title" id="t-utilities">Utilities</h3>
-                    <p class="card-amount">KSh 920</p>
-                    <div class="meter" role="progressbar" aria-label="Utilities budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" style="--used: 92%"><span></span></div>
-                    <div class="card-foot"><span>of KSh 1,000</span><span>KSh 80 left</span></div>
-                </article>
-            </div>
+            <div class="cards" id="cards"></div>
         </section>
 
         <div class="lower">
             <section class="panel" id="expenses" aria-labelledby="expenses-title">
-                <h2 id="expenses-title">Recent expenses</h2>
+                <div class="panel-head">
+                    <h2 id="expenses-title">Recent expenses</h2>
+                    <div class="filter">
+                        <label for="filter-category">Show</label>
+                        <select id="filter-category"><option value="All">All categories</option></select>
+                    </div>
+                </div>
                 <div class="table-wrapper">
                     <table>
                         <thead>
-                            <tr><th scope="col">Name</th><th scope="col">Amount</th><th scope="col">Category</th><th scope="col">Date</th></tr>
+                            <tr><th scope="col">Name</th><th scope="col">Amount</th><th scope="col">Category</th><th scope="col">Date</th><th scope="col">Action</th></tr>
                         </thead>
-                        <tbody>
-                            <tr><td>Groceries</td><td>KSh 1,500.00</td><td>Food</td><td>2026-12-01</td></tr>
-                            <tr><td>Bus fare</td><td>KSh 300.00</td><td>Transport</td><td>2026-12-02</td></tr>
-                            <tr><td>Room rent</td><td>KSh 4,000.00</td><td>Rent</td><td>2026-12-03</td></tr>
-                            <tr><td>Football match</td><td>KSh 500.00</td><td>Entertainment</td><td>2026-12-04</td></tr>
-                            <tr><td>Phone airtime</td><td>KSh 200.00</td><td>Other</td><td>2026-12-05</td></tr>
-                        </tbody>
-                    </table>
+                        <tbody id="expense-body"></tbody>
+                    </table
                 </div>
             </section>
 
             <section class="panel" id="add-expense" aria-labelledby="add-title">
                 <h2 id="add-title">Add expense</h2>
-                <form id="expense-form">
+                <form id="expense-form" novalidate>
                     <div class="input-group">
                         <label for="expense-name">Expense name</label>
                         <input type="text" id="expense-name" name="expense-name" placeholder="e.g. Groceries">
@@ -129,20 +88,14 @@
                         <label for="expense-category">Category</label>
                         <select id="expense-category" name="expense-category">
                             <option value="">Select a category</option>
-                            <option value="food">Food</option>
-                            <option value="transport">Transport</option>
-                            <option value="rent">Rent</option>
-                            <option value="entertainment">Entertainment</option>
-                            <option value="savings">Savings</option>
-                            <option value="utilities">Utilities</option>
-                            <option value="other">Other</option>
                         </select>
                     </div>
-                    <button type="button" id="add-expense-button">Add expense</button>
+                    <p class="form-message" id="form-message" role="status"></p>
+                    <button type="submit" id="add-expense-button">Add expense</button>
                 </form>
                 <details>
                     <summary>How to use this tracker</summary>
-                    <p>This is a layout preview. The Add expense button does nothing yet, and every number on the page is sample data.</p>
+                    <p>Fill in the form and press Add expense. The cards, table and totals update straight away. Use Delete to remove a record and the Show menu to filter the table. Data is kept in memory only, so refreshing the page resets it.</p>
                 </details>
             </section>
         </div>

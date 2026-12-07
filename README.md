@@ -1,70 +1,61 @@
 # SpendWise
 
-SpendWise is my personal budget tracker, built week by week. It started as a plain HTML page and is now a dashboard with a bit of real logic. In Week 6 it learned to work with numbers: it asks how much you plan to spend and how much you have spent, then works out what is left.
+SpendWise is my personal budget tracker, built week by week. It began as a plain HTML page, became a dashboard in Week 4, and learned to calculate in Week 6. This week it became interactive: you can add and delete expenses, filter the table, and watch the cards, totals and messages update on the page straight away.
 
-## What SpendWise does now
+## Improvements made this week
 
-1. When the page loads, it asks you questions using `prompt()`: your name, your monthly budget, and what you spent on Food, Transport, Rent, Entertainment and Utilities (all in KSh).
-2. It adds up your spending and works out your remaining balance and the percentage of your budget you used.
-3. It prints a clearly labelled report in the browser console (F12, then the Console tab). To run it again, refresh the page.
+- Expenses are now stored in an **array of objects** instead of separate variables.
+- The six category cards, the table, the totals and the sidebar are **drawn by JavaScript** from that array. Nothing is typed by hand any more.
+- The **Add expense form works**. It checks the input and shows a clear message if something is missing.
+- Every row has a **Delete button**, and a **Show menu** filters the table by category.
+- A **banner** tells me if I am on track, close to the limit, or over budget.
+- The console report from Week 6 is replaced by results on the page. I reused the same calculation ideas (total, remaining, percent used) as functions.
 
-Example of the console report:
+## How conditionals are used
 
-```
-===== SpendWise Budget Report =====
-Monthly budget: KSh 13500.00
-Total spent: KSh 11020.00
-Remaining balance: KSh 2480.00
-Budget used: 81.6%
-Status: On track
-```
+- **Form validation:** `if` statements check that the name is not empty, the amount is a number above 0, and a category is chosen. If not, an error message shows and the expense is not added.
+- **Card status:** `getCardStatus()` decides the label and colour: "Over budget" above 100%, "Limit reached" at 100%, a warning from 90%, and "Goal reached" for savings. Rent at 100% says "Paid in full" because that is good news.
+- **Banner message:** `getBudgetMessage()` chooses between on track, careful, and over budget, and lists which categories went over.
+- **Empty table:** if no records match the filter, the table shows "No expenses yet".
 
-## JavaScript concepts I used
+## How arrays are used to store data
 
-- **Variables and data types:** `const` for values that never change (the currency), `let` for values that change (budget and spending numbers), strings for the name and messages, numbers for money.
-- **User input:** `prompt()`, `parseFloat()` and `isNaN()`.
-- **Conditions and loops:** `if` statements for status messages and a `while` loop that keeps asking until the input is valid.
-- **Functions:** small functions that each do one job.
-- **Template literals and `console.log()`** for the report.
-- **An event listener** (`load`) so the program starts after the page has loaded.
+`expenses` is an array. Each item is an object like `{ id: 1, name: "Groceries", amount: 1500, category: "Food", date: "2026-12-01" }`. Adding uses `unshift()` so the newest is first, deleting uses `findIndex()` and `splice()`, and every category total is calculated from this array. The `categories` array holds the six category names, and the `budgets` object holds each limit.
 
-## How variables are used
+## How loops are used
 
-At the top of `script.js` I keep the application data: `monthlyBudget`, one variable per spending category (`foodSpent`, `transportSpent`, `rentSpent`, `entertainmentSpent`, `utilitiesSpent`) and `userName`. Values from the user are stored in these variables, then passed into the functions. Results such as `totalSpent` and `remaining` are `const` because they are calculated once per run.
+`for...of` loops go through the array to add up each category (`getTotalFor`), calculate the total spent and total budget, build the cards, build the table rows, find which categories are over budget, and fill the category menus.
 
-## How user input is collected
+## How the DOM is updated
 
-`askForText()` asks for the name and uses a default if the user leaves it empty or cancels. `askForAmount()` asks for a number and checks it. If the answer is not a number, or is negative, it shows an alert and asks again. If the user cancels, the amount is treated as 0. This stops bad input like letters from breaking the calculations.
+The page is redrawn from the data. `renderCards()`, `renderTable()` and `renderSummary()` find elements with `getElementById` or `querySelector`, clear them, and create new content with `createElement`, `textContent`, `appendChild` and `innerHTML`. I use `textContent` for anything the user types, so typed text can never be treated as HTML. `renderAll()` calls the three together after every change. Progress bars are updated with a CSS variable (`--used`) and `aria-valuenow`.
 
-## How calculations are performed
+## How events are handled
 
-- `calculateTotalSpent()` adds the five categories.
-- `calculateRemaining()` subtracts total spending from the budget. A negative result means I overspent.
-- `calculatePercentUsed()` divides spending by budget and multiplies by 100. It returns 0 if the budget is 0, so the program never divides by zero.
-- `getBudgetStatus()` returns "Over budget", "Careful: you are almost at your limit" (90% or more), or "On track".
+- `submit` on the form runs `handleAddExpense()`. I call `event.preventDefault()` so the page does not reload.
+- `click` on the table body runs `handleDelete()`. One listener handles every Delete button (event delegation), including rows created later.
+- `change` on the Show menu runs `handleFilter()`.
 
-## How functions organize the code
+The flow is always the same: **user action, event, update the array, redraw the page.**
 
-Each function has one job: input (`askForText`, `askForAmount`), calculations, formatting (`formatMoney`) and output (`showReport`). `runSpendWise()` is the main function that calls them in order. This made the code easier to read and test, and I can reuse the same functions later when expenses come from the form.
+## Challenges and how I solved them
+
+- **Deleting the right row when the table is filtered.** Row positions change when a filter is on, so each expense has its own `id` and the Delete button stores it in `data-id`. I find the record by `id`, not by position.
+- **Savings is not spending.** If I counted savings as spending, my remaining balance was wrong. I excluded Savings from the spending totals and treated it as a goal with its own status text.
+- **Keeping user text safe.** Building the table with `innerHTML` would let typed HTML run, so I used `textContent` for names and categories.
+- **Messages that look the same for everyone.** I used the same status function for the cards and the banner so the page never says two different things.
 
 ## Files
 
-- `index.html`: the dashboard structure. It loads `script.js` with `defer`.
-- `style.css`: the layout and theme (CSS Grid, Flexbox, variables, dark mode).
-- `script.js`: the budget logic described above.
+- `index.html`: structure with empty containers that JavaScript fills.
+- `style.css`: layout, theme variables, dark mode, card animation and the new warning and error styles.
+- `script.js`: data, calculations, decisions, rendering and events.
 - `README.md`: this file.
 
 ## How to run it
 
-1. Clone or download the repository and keep all files in one folder.
-2. Open `index.html` in a browser. Answer the prompts.
-3. Press F12 and open the Console tab to see the report.
-
-## Earlier weeks
-
-- **Weeks 1 to 3:** HTML structure, CSS selectors, forms, a table and the navy and teal visual style.
-- **Week 4:** the dashboard shell with a sidebar, header and six category cards, using CSS Grid, Flexbox, CSS variables, responsive design, card hover and focus animation, and a dark theme.
+Keep all files in one folder and open `index.html` in a browser. Try adding an expense, leaving a field empty, adding Food until it goes over KSh 5,000, deleting a record, and using the Show menu.
 
 ## Current limitations
 
-The dashboard cards and the table still show sample data, and the Add Expense button does nothing yet. The JavaScript report only appears in the console and is not connected to the page. Connecting them is the next step.
+Data is kept in memory only, so refreshing the page resets it. Saving with `localStorage` is the next step.
